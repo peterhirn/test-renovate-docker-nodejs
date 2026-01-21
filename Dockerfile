@@ -1,1 +1,1 @@
-FROM --platform=$BUILDPLATFORM node:25.2.1-alpine@sha256:f4769ca6eeb6ebbd15eb9c8233afed856e437b75f486f7fccaa81d7c8ad56007 AS restore
+FROM --platform=$BUILDPLATFORM node:25.4.0-alpine@sha256:d1cdf008963e1627f47c4426c33481e538190300ad2514e9f8d5c75755888521 AS restore
