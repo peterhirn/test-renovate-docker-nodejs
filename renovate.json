@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    ":semanticCommits",
+    "config:best-practices",
+    "group:monorepos",
+    "group:recommended"
+  ],
+  "ignorePresets": ["workarounds:typesNodeVersioning"],
+  "minimumReleaseAge": "1 day",
+  "internalChecksFilter": "strict",
+  "postUpdateOptions": ["pnpmDedupe"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "packageRules": [
+    { "matchDepNames": ["node"], "ignoreUnstable": false },
+    {
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "matchCurrentVersion": "!/^0/",
+      "automerge": true
+    },
+    {
+      "description": "Disable minimum release age checks for docker",
+      "matchDatasources": ["docker"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Disable minimum release age checks for lock file maintenance and digest updates",
+      "matchUpdateTypes": ["lockFileMaintenance", "digest"],
+      "minimumReleaseAge": null
+    }
+  ]
+}
